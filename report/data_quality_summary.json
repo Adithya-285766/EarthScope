@@ -1,0 +1,199 @@
+{
+  "original_shape": [
+    181683,
+    22
+  ],
+  "original_dtypes": {
+    "time": "str",
+    "latitude": "float64",
+    "longitude": "float64",
+    "depth": "float64",
+    "mag": "float64",
+    "magType": "str",
+    "nst": "float64",
+    "gap": "float64",
+    "dmin": "float64",
+    "rms": "float64",
+    "net": "str",
+    "id": "str",
+    "updated": "str",
+    "place": "str",
+    "type": "str",
+    "horizontalError": "float64",
+    "depthError": "float64",
+    "magError": "float64",
+    "magNst": "float64",
+    "status": "str",
+    "locationSource": "str",
+    "magSource": "str"
+  },
+  "missing_before": {
+    "time": 0,
+    "latitude": 0,
+    "longitude": 0,
+    "depth": 0,
+    "mag": 0,
+    "magType": 0,
+    "nst": 67373,
+    "gap": 17313,
+    "dmin": 90064,
+    "rms": 4877,
+    "net": 0,
+    "id": 0,
+    "updated": 0,
+    "place": 0,
+    "type": 0,
+    "horizontalError": 97446,
+    "depthError": 56090,
+    "magError": 91601,
+    "magNst": 28716,
+    "status": 0,
+    "locationSource": 0,
+    "magSource": 0
+  },
+  "exact_duplicate_rows": 0,
+  "duplicate_ids": 0,
+  "dropped_columns": {
+    "nst": 37.08,
+    "gap": 9.53,
+    "dmin": 49.57,
+    "rms": 2.68,
+    "updated": 0.0,
+    "horizontalError": 53.64,
+    "depthError": 30.87,
+    "magError": 50.42,
+    "magNst": 15.81,
+    "locationSource": 0.0,
+    "magSource": 0.0
+  },
+  "unparseable_timestamps": 0,
+  "missing_core_numeric": 0,
+  "non_earthquake_events": {
+    "volcanic eruption": 71,
+    "nuclear explosion": 5,
+    "explosion": 2,
+    "landslide": 2,
+    "rock burst": 1,
+    "mine collapse": 1
+  },
+  "invalid_coordinates": 0,
+  "out_of_range_magnitude": 1,
+  "negative_depths_clipped_to_zero": 12,
+  "depth_above_800km_removed": 0,
+  "cross_network_duplicates": 10,
+  "cleaned_shape": [
+    181590,
+    29
+  ],
+  "missing_after": {
+    "id": 0,
+    "time": 0,
+    "latitude": 0,
+    "longitude": 0,
+    "depth": 0,
+    "mag": 0,
+    "magType": 0,
+    "place": 0,
+    "type": 0,
+    "status": 0,
+    "net": 0,
+    "depth_adjusted": 0,
+    "date": 0,
+    "year": 0,
+    "month": 0,
+    "month_name": 0,
+    "day": 0,
+    "hour": 0,
+    "day_of_week": 0,
+    "quarter": 0,
+    "year_month": 0,
+    "mag_category": 0,
+    "depth_category": 0,
+    "energy_joules": 0,
+    "abs_latitude": 0,
+    "hemisphere": 0,
+    "region": 0,
+    "zone": 0,
+    "zone_method": 0
+  },
+  "steps": [
+    {
+      "step": "Remove exact duplicates / repeated IDs",
+      "rows_before": 181683,
+      "rows_after": 181683,
+      "rows_removed": 0,
+      "detail": "0 identical rows, 0 repeated IDs"
+    },
+    {
+      "step": "Drop auxiliary measurement columns",
+      "rows_before": 181683,
+      "rows_after": 181683,
+      "rows_removed": 0,
+      "detail": "dropped 11 auxiliary metadata / network-quality columns (not used; several 31-54% missing)"
+    },
+    {
+      "step": "Parse timestamps (ISO-8601 -> UTC datetime)",
+      "rows_before": 181683,
+      "rows_after": 181683,
+      "rows_removed": 0,
+      "detail": "0 timestamps could not be parsed"
+    },
+    {
+      "step": "Handle missing values",
+      "rows_before": 181683,
+      "rows_after": 181683,
+      "rows_removed": 0,
+      "detail": "0 rows missing lat/lon/depth/mag dropped; missing text fields filled with 'Unknown'"
+    },
+    {
+      "step": "Keep only tectonic 'earthquake' events",
+      "rows_before": 181683,
+      "rows_after": 181601,
+      "rows_removed": 82,
+      "detail": "removed {'volcanic eruption': 71, 'nuclear explosion': 5, 'explosion': 2, 'landslide': 2, 'rock burst': 1, 'mine collapse': 1}"
+    },
+    {
+      "step": "Validate latitude [-90,90] / longitude [-180,180]",
+      "rows_before": 181601,
+      "rows_after": 181601,
+      "rows_removed": 0,
+      "detail": "0 invalid coordinate rows"
+    },
+    {
+      "step": "Validate magnitude [4.5, 10]",
+      "rows_before": 181601,
+      "rows_after": 181600,
+      "rows_removed": 1,
+      "detail": "1 rows outside range (e.g. magnitude revised below 4.5 after download query)"
+    },
+    {
+      "step": "Validate depth",
+      "rows_before": 181600,
+      "rows_after": 181600,
+      "rows_removed": 0,
+      "detail": "12 slightly negative depths set to 0 km; 0 rows deeper than 800 km removed"
+    },
+    {
+      "step": "Remove cross-network duplicate events",
+      "rows_before": 181600,
+      "rows_after": 181590,
+      "rows_removed": 10,
+      "detail": "10 events reported twice (<2 s apart, <0.2 deg apart)"
+    },
+    {
+      "step": "Feature engineering",
+      "rows_before": 181590,
+      "rows_after": 181590,
+      "rows_removed": 0,
+      "detail": "added year, month, day, hour, day_of_week, quarter, magnitude/depth categories, region, zone, energy"
+    }
+  ],
+  "time_range": [
+    "2000-01-01 01:19:26.990000+00:00",
+    "2025-12-31 23:04:28.213000+00:00"
+  ],
+  "zone_assignment": {
+    "place-name": 181580,
+    "coordinates": 10
+  }
+}

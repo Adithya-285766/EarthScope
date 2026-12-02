@@ -1,0 +1,26 @@
+# EarthScope - Python 3.10 or newer (tested on Python 3.14)
+# Install with:  pip install -r requirements.txt
+
+# Core data analysis
+pandas>=2.1
+numpy>=1.26
+scipy>=1.11
+
+# Visualisation
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.24
+
+# Dashboard
+streamlit>=1.50
+
+# Data collection (USGS API)
+requests>=2.31
+truststore>=0.9      # uses the Windows/macOS certificate store (fixes CERTIFICATE_VERIFY_FAILED)
+
+# Jupyter notebook support (VS Code / Jupyter)
+ipykernel>=6.29
+nbformat>=5.9
+
+# Optional - only needed for tools/capture_screenshots.py
+# playwright>=1.45
