@@ -1,5 +1,5 @@
 """
-EarthScope - Global Earthquake Intelligence Dashboard
+EarthScope - Global Earthquake Pattern and Seismic Activity Analytics
 =====================================================
 Run:   python -m streamlit run app.py
 
@@ -25,7 +25,7 @@ import visualizations as V  # noqa: E402
 import about_page  # noqa: E402
 import preprocessing_page  # noqa: E402
 
-st.set_page_config(page_title="EarthScope - Global Earthquake Intelligence Dashboard",
+st.set_page_config(page_title="EarthScope - Global Earthquake Pattern and Seismic Activity Analytics",
                    page_icon="🌍", layout="wide", initial_sidebar_state="expanded")
 
 # --------------------------------------------------------------------------- #
@@ -303,7 +303,7 @@ def page_home():
         st.markdown(
             f'<div class="es-hero"><div class="pills">{pills}</div>'
             '<div class="h">🌍 EarthScope</div>'
-            '<div class="s">Global Earthquake Intelligence Dashboard - where, when and how strongly '
+            '<div class="s">Global Earthquake Pattern and Seismic Activity Analytics - where, when and how strongly '
             'earthquakes have occurred. Descriptive analytics, not prediction.</div></div>',
             unsafe_allow_html=True)
         st.markdown(FILTER_BAR, unsafe_allow_html=True)
@@ -339,7 +339,10 @@ def page_home():
 
     section("→", "Explore the dashboard")
     links = [("about", "Problem, objectives, dataset source"),
-             ("prep", "Missing values, duplicates, inconsistent data, transformations"),
+             ("understanding", "Raw file size, data types, missing values, event types"),
+             ("cleaning", "Duplicates, invalid and inconsistent data, with each decision"),
+             ("transformation", "Type conversions, new features and their effect"),
+             ("validation", "Checks on the cleaned data, before vs after"),
              ("explorer", "Satellite map linked to histograms and an event table"),
              ("temporal", "Yearly trend, seasonality and magnitude over time"),
              ("magdepth", "Histograms, classes and box plots"),
@@ -364,11 +367,28 @@ def page_about():
     page_header('📘', 'About the Project', 'Problem, objectives, dataset, techniques and tools.')
     about_page.render(df_all, _qr, R["insights"], section, note, chart)
 
-def page_preprocessing():
-    page_header("🧹", "Data Preprocessing",
-                "How the raw USGS file was cleaned: missing values, duplicates, inconsistent data and "
-                "transformations, with the real rows that were fixed.")
-    preprocessing_page.render(df_all, _qr, section, note, chart)
+def page_understanding():
+    page_header("🔍", "Data Understanding",
+                "What the raw USGS file contains: size, data types, missing values and event types.")
+    preprocessing_page.render_understanding(df_all, _qr, section, note, chart)
+
+
+def page_cleaning():
+    page_header("🧹", "Data Cleaning",
+                "Every data-quality issue found in the raw file, the real rows behind it, and the decision taken.")
+    preprocessing_page.render_cleaning(df_all, _qr, section, note, chart)
+
+
+def page_transformation():
+    page_header("🔄", "Data Transformation",
+                "Type conversions and new features, with their effect on the data.")
+    preprocessing_page.render_transformation(df_all, _qr, section, note, chart)
+
+
+def page_validation():
+    page_header("✅", "Preprocessing Validation",
+                "Checks run on the cleaned data to confirm the preprocessing did what it claims.")
+    preprocessing_page.render_validation(df_all, _qr, section, note, chart)
 
 
 # =========================================================================== #
@@ -799,10 +819,10 @@ def page_data():
 |---|---|
 | **Proximity** | The KPI cards sit together in rows on the Home page; each page keeps related charts side by side (e.g. magnitude histogram next to magnitude classes; depth histogram next to depth classes). |
 | **Similarity** | One colour = one meaning everywhere: **blue** = event counts, **yellow → orange → red → magenta** = magnitude (hotter = stronger), **violet** = depth (darker = deeper). The same category always has the same colour in every chart, and KPI cards share one shape and style. |
-| **Continuity** | The sidebar pages follow one reading path: Project → Explore → Analysis (time → size/depth → place → relationships) → Wrap-up (conclusions), and sections are numbered A → G; time-series charts share left-to-right year axes, and the depth axis always points downward. |
+| **Continuity** | The sidebar pages follow one reading path: Project → Data Preprocessing → Explore → Analysis (time → size/depth → place → relationships) → Wrap-up (conclusions), and sections are numbered A → G; time-series charts share left-to-right year axes, and the depth axis always points downward. |
 | **Closure** | Every chart sits in a bordered panel together with its interpretation note, so each question-chart-answer group is seen as one complete unit. |
 | **Figure-ground** | A dark navy background with slightly lighter panels and bright data marks makes the data stand out; gridlines are faint so they stay in the background. |
-| **Common region** | The sidebar groups page links under four labelled headings (Project, Explore, Analysis, Wrap-up); all filters sit together in one bordered panel at the top of every page, separate from the results they control. |
+| **Common region** | The sidebar groups page links under five labelled headings (Project, Data Preprocessing, Explore, Analysis, Wrap-up); all filters sit together in one bordered panel at the top of every page, separate from the results they control. |
 """)
 
 
@@ -812,7 +832,13 @@ def page_data():
 PAGES = {
     "home": st.Page(page_home, title="Home Dashboard", icon="🏠", url_path="home", default=True),
     "about": st.Page(page_about, title="About the Project", icon="📘", url_path="about"),
-    "prep": st.Page(page_preprocessing, title="Data Preprocessing", icon="🧹", url_path="preprocessing"),
+    "understanding": st.Page(page_understanding, title="Data Understanding", icon="🔍",
+                             url_path="data-understanding"),
+    "cleaning": st.Page(page_cleaning, title="Data Cleaning", icon="🧹", url_path="data-cleaning"),
+    "transformation": st.Page(page_transformation, title="Data Transformation", icon="🔄",
+                              url_path="data-transformation"),
+    "validation": st.Page(page_validation, title="Preprocessing Validation", icon="✅",
+                          url_path="preprocessing-validation"),
     "explorer": st.Page(page_explorer, title="Global Explorer", icon="🛰", url_path="explorer"),
     "temporal": st.Page(page_temporal, title="Temporal Analysis", icon="⏱", url_path="temporal"),
     "magdepth": st.Page(page_magdepth, title="Magnitude & Depth", icon="📊", url_path="magnitude-depth"),
@@ -822,14 +848,16 @@ PAGES = {
     "data": st.Page(page_data, title="Data Preview & Design", icon="🧾", url_path="data"),
 }
 nav = st.navigation({
-    "Project": [PAGES["home"], PAGES["about"], PAGES["prep"]],
+    "Project": [PAGES["home"], PAGES["about"]],
+    "Data Preprocessing": [PAGES["understanding"], PAGES["cleaning"], PAGES["transformation"],
+                           PAGES["validation"]],
     "Explore": [PAGES["explorer"]],
     "Analysis": [PAGES["temporal"], PAGES["magdepth"], PAGES["geo"], PAGES["corr"]],
     "Wrap-up": [PAGES["insights"], PAGES["data"]],
 }, position="sidebar", expanded=True)
 
 if R["n"] == 0:
-    page_header("🌍", "EarthScope", "Global Earthquake Intelligence Dashboard")
+    page_header("🌍", "EarthScope", "Global Earthquake Pattern and Seismic Activity Analytics")
     st.warning("No earthquakes match the current filters. Widen the ranges or press **Reset all filters**.")
     st.stop()
 nav.run()

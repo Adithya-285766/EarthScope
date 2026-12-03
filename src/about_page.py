@@ -2,7 +2,7 @@
 "About the Project" page of the dashboard
 ========================================
 Explains the problem, objectives, expected outcomes, dataset source, the
-statistical techniques and the tools (cleaning is on the Data Preprocessing page).
+statistical techniques and the tools (cleaning is on the Data Preprocessing pages).
 All numbers are read from report/data_quality_summary.json (written by
 src/data_cleaning.py) or computed from the data - nothing is typed in by hand.
 """
@@ -152,7 +152,7 @@ when, how strong and how deep* earthquakes occur.
                    "metadata that the analysis does not need.")
         st.info(
             "How the raw data was cleaned (missing values, duplicates, inconsistent data, transformations) is "
-            "shown step by step on the **🧹 Data Preprocessing** page.")
+            "shown step by step on the **Data Preprocessing** pages (Understanding, Cleaning, Transformation, Validation).")
 
     # ------------------------------------------------------------------ Methods & tools
     with t4:
